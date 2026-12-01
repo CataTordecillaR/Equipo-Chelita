@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/Chelitas Record/Chelitas Record.iml" filepath="$PROJECT_DIR$/Chelitas Record/Chelitas Record.iml" />
       <module fileurl="file://$PROJECT_DIR$/.idea/Equipo-Chelita.iml" filepath="$PROJECT_DIR$/.idea/Equipo-Chelita.iml" />
+      <module fileurl="file://$PROJECT_DIR$/yaveo/yaveo.iml" filepath="$PROJECT_DIR$/yaveo/yaveo.iml" />
     </modules>
   </component>
 </project>
