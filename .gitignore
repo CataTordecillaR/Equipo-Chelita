@@ -1,0 +1,9 @@
+# Archivos que git ignora en subir
+
+.idea/
+*.iml
+out/
+
+# archivo que vamos ignorar en maven
+
+target/
