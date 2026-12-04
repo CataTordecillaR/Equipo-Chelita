@@ -1,0 +1,45 @@
+package com.chelitas.chelitasrecord.modelo;
+
+public class CD extends Producto{
+
+    private int cantidadDiscos;
+    private String edicion;
+
+    public CD(String codigo, double precioBase, int anioLanzamiento, String artista, String titulo, int cantidadDiscos, String edicion) {
+        super(codigo, precioBase, anioLanzamiento, artista, titulo);
+        this.cantidadDiscos = cantidadDiscos;
+        this.edicion = edicion;
+    }
+
+    public int getCantidadDiscos() {
+        return cantidadDiscos;
+    }
+
+    public void setCantidadDiscos(int cantidadDiscos) {
+        this.cantidadDiscos = cantidadDiscos;
+    }
+
+    public String getEdicion() {
+        return edicion;
+    }
+
+    public void setEdicion(String edicion) {
+        this.edicion = edicion;
+    }
+
+    @Override
+    public double calcularPrecioFinal() {
+
+        double precio = getPrecioBase();
+
+
+        //vittoco nota,aqui el -1 es por que, si compras 1 ese seria el base, pero si compras 2, se le resta 1 y suma un extra de 1500
+        if(cantidadDiscos > 1){
+            int discosExtras = cantidadDiscos -1;
+            precio = precio + discosExtras * 1500;
+        }
+
+        return precio;
+    }
+
+}
