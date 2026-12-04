@@ -55,4 +55,10 @@ private double precioBase;
     public abstract double calcularPrecioFinal();
 
 
+    //vittoco nota, sirve para calcular mas de un producto, es decir si lleva 2 o mas
+    public double calcularPrecioFinal(int cantidad){
+        return calcularPrecioFinal() * cantidad;
+    }
+
+
 }
