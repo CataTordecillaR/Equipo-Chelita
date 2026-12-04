@@ -27,8 +27,14 @@ public class Casete extends Producto{
         this.duracionMin = duracionMin;
     }
 
+    //vittoco nota, si la cinta es de metal cuesta mas
     @Override
     public double calcularPrecioFinal() {
-        return 0;
+        double precio = getPrecioBase();
+        if(tipoCinta.equalsIgnoreCase("Metal")){
+            precio = precio + 1000;
+        }
+
+        return precio;
     }
 }
