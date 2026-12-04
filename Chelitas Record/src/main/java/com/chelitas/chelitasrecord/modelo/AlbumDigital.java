@@ -27,8 +27,14 @@ public class AlbumDigital extends Producto {
         this.tamanoMB = tamanoMB;
     }
 
+    //Vittoco nota, aqui se hace un descuento del 20%, ademas si el audio es .flac o wav, se suma 1000 extra
     @Override
     public double calcularPrecioFinal() {
-        return 0;
+        double precio = getPrecioBase() * 0.8;
+
+        if(formato.equalsIgnoreCase("FLAC") || formato.equalsIgnoreCase("WAV")){
+            precio = precio + 1000;
+        }
+        return precio;
     }
 }
