@@ -5,27 +5,43 @@ public class CD extends Producto{
     private int cantidadDiscos;
     private String edicion;
 
-    public CD(String codigo, double precioBase, int anioLanzamiento, String artista, String titulo, int cantidadDiscos, String edicion) {
-        super(codigo, precioBase, anioLanzamiento, artista, titulo);
-        this.cantidadDiscos = cantidadDiscos;
-        this.edicion = edicion;
+    public CD(String codigo, String titulo, String artista, int anioLanzamiento, double precioBase, EstadoProducto estado, Proveedor proveedor, int cantidadDiscos, String edicion) {
+        super(codigo, titulo, artista, anioLanzamiento, precioBase, estado, proveedor);
+
+        if (!codigo.startsWith("CD")) {
+            throw new IllegalArgumentException("El codigo de los discos deben ser CD");
+        }
+
+        setCantidadDiscos(cantidadDiscos);
+        setEdicion(edicion);
     }
+
+
 
     public int getCantidadDiscos() {
         return cantidadDiscos;
     }
 
     public void setCantidadDiscos(int cantidadDiscos) {
-        this.cantidadDiscos = cantidadDiscos;
+       if (cantidadDiscos < 1 || cantidadDiscos > 10){
+           throw new IllegalArgumentException("la cantidad de disco debe estar entre 1 a 10");
+       }this.cantidadDiscos = cantidadDiscos;
     }
+
+
 
     public String getEdicion() {
         return edicion;
     }
 
     public void setEdicion(String edicion) {
+       if (edicion == null || edicion.trim().isEmpty()){
+           throw new IllegalArgumentException("La edicion no puede estar vacia");
+        }
         this.edicion = edicion;
     }
+
+
 
     @Override
     public double calcularPrecioFinal() {
