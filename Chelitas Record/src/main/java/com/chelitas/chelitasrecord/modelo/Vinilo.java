@@ -1,6 +1,8 @@
 package com.chelitas.chelitasrecord.modelo;
 
-public class Vinilo extends Producto {
+import com.chelitas.chelitasrecord.interfaces.Coleccionable;
+
+public class Vinilo extends Producto implements Coleccionable {
 
     private int rpm;
     private int pulgadas;
@@ -58,5 +60,12 @@ public class Vinilo extends Producto {
             precio = precio + 3000;
         }
         return precio;
+    }
+
+
+
+    @Override
+    public boolean esEdicionLimitada() {
+        return rpm == 78;
     }
 }
