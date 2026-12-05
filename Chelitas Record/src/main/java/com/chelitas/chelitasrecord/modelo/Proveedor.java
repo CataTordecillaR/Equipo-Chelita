@@ -9,10 +9,10 @@ public class Proveedor {
     private String telefono;
 
     public Proveedor(int idProveedor, String telefono, String pais, String nombre) {
-        this.idProveedor = idProveedor;
+        setIdProveedor(idProveedor);
         this.telefono = telefono;
         this.pais = pais;
-        this.nombre = nombre;
+        setNombre(nombre);
     }
 
     public String getPais() {
@@ -23,6 +23,8 @@ public class Proveedor {
         this.pais = pais;
     }
 
+
+
     public String getTelefono() {
         return telefono;
     }
@@ -31,19 +33,30 @@ public class Proveedor {
         this.telefono = telefono;
     }
 
+
+
     public int getIdProveedor() {
         return idProveedor;
     }
 
     public void setIdProveedor(int idProveedor) {
-        this.idProveedor = idProveedor;
+      if (idProveedor <0){
+          throw new IllegalArgumentException("El id del proveedor no puede ser negativo");
+      }
+      this.idProveedor = idProveedor;
     }
+
+
 
     public String getNombre() {
         return nombre;
     }
 
     public void setNombre(String nombre) {
-        this.nombre = nombre;
+      if (nombre == null || nombre.trim().isEmpty()){
+          throw new IllegalArgumentException("El nombre del proveedor no puede estar vacio");
+      } this.nombre = nombre;
     }
+
+
 }
