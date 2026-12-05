@@ -1,6 +1,8 @@
 package com.chelitas.chelitasrecord.modelo;
 
-public class Casete extends Producto{
+import com.chelitas.chelitasrecord.interfaces.Coleccionable;
+
+public class Casete extends Producto implements Coleccionable {
 
     private String tipoCinta;
     private int duracionMin;
@@ -50,5 +52,10 @@ public class Casete extends Producto{
         }
 
         return precio;
+    }
+
+    @Override
+    public boolean esEdicionLimitada() {
+        return tipoCinta.equalsIgnoreCase("Metal");
     }
 }

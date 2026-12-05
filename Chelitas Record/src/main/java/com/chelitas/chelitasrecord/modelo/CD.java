@@ -1,6 +1,8 @@
 package com.chelitas.chelitasrecord.modelo;
 
-public class CD extends Producto{
+import com.chelitas.chelitasrecord.interfaces.Coleccionable;
+
+public class CD extends Producto implements Coleccionable {
 
     private int cantidadDiscos;
     private String edicion;
@@ -58,4 +60,8 @@ public class CD extends Producto{
         return precio;
     }
 
+    @Override
+    public boolean esEdicionLimitada() {
+        return edicion.equalsIgnoreCase("Limitada");
+    }
 }
