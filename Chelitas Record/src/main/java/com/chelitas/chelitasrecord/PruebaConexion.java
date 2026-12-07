@@ -9,9 +9,9 @@ public class PruebaConexion {
 
     public static void main(String[] args) {
         try (Connection con = ConexionBD.conexionChelitas()) {
-            System.out.println("Conexion exitosa a: " + con.getCatalog());
+            System.out.println("Conexion exitosa.. ");
         } catch (SQLException e) {
-            System.out.println("Error de conexion: " + e.getMessage());
+            System.out.println("Error de conexion... " + e.getMessage());
         }
     }
 }
