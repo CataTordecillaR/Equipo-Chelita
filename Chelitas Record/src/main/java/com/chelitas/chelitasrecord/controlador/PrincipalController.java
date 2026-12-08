@@ -1,0 +1,78 @@
+package com.chelitas.chelitasrecord.controlador;
+
+import com.chelitas.chelitasrecord.Repositorio.ProductoRepositorio;
+import com.chelitas.chelitasrecord.modelo.Producto;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+
+import java.sql.SQLException;
+
+public class PrincipalController {
+
+    @FXML
+    private TextField campoBuscar;
+
+    @FXML
+    private TableView<Producto> tablaProductos;
+
+    @FXML
+    private TableColumn<Producto, String> colCodigo;
+
+    @FXML
+    private TableColumn<Producto, String> colTipo;
+
+    @FXML
+    private TableColumn<Producto, String> colProveedor;
+
+    @FXML
+    private TableColumn<Producto, String> colEstado;
+
+    @FXML
+    private TableColumn<Producto, String> colValor;
+
+    @FXML
+    private Label etiquetaMensaje;
+
+    private ProductoRepositorio repositorio = new ProductoRepositorio();
+
+    private ObservableList<Producto> listaProductos = FXCollections.observableArrayList();
+
+    @FXML
+    public void initialize() {
+        colCodigo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCodigo()));
+        colTipo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getClass().getSimpleName()));
+        colProveedor.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getProveedor().getNombre()));
+        colEstado.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getEstado().name()));
+        colValor.setCellValueFactory(dato -> new SimpleStringProperty(String.valueOf(dato.getValue().calcularPrecioFinal())));
+
+        tablaProductos.setItems(listaProductos);
+        cargarProductos();
+    }
+
+    private void cargarProductos() {
+        try {
+            listaProductos.setAll(repositorio.obtenerTodos());
+            etiquetaMensaje.setText("");
+        } catch (SQLException e) {
+            etiquetaMensaje.setText("Error de base de datos: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    void onAgregarClick() {
+    }
+
+    @FXML
+    void onEditarClick() {
+    }
+
+    @FXML
+    void onEliminarClick() {
+    }
+}
