@@ -98,6 +98,11 @@ public class PrincipalController {
             Stage ventana = new Stage();
             ventana.setTitle("Registrar producto");
             ventana.setScene(new Scene(loader.load()));
+
+            ventana.setOnHidden(evento -> {
+                buscarProductos(campoBuscar.getText());
+            });
+
             ventana.show();
 
         } catch (IOException e) {

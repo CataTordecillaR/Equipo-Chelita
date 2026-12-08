@@ -6,7 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
-
+import javafx.stage.Stage;
 import java.sql.SQLException;
 
 public class RegistroProductoController {
@@ -164,8 +164,8 @@ public class RegistroProductoController {
 
             repositorio.guardar(producto);
 
-            etiquetaMensaje.setStyle("-fx-text-fill: green;");
-            etiquetaMensaje.setText("Producto registrado correctamente");
+            Stage ventana = (Stage) comboTipo.getScene().getWindow();
+            ventana.close();
 
         } catch (NumberFormatException e) {
 
@@ -183,5 +183,11 @@ public class RegistroProductoController {
             etiquetaMensaje.setText("Error al guardar el producto");
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    private void onCancelarClick() {
+        Stage ventana = (Stage) comboTipo.getScene().getWindow();
+        ventana.close();
     }
 }
