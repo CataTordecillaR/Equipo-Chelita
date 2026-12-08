@@ -2,7 +2,7 @@ package com.chelitas.chelitasrecord.modelo;
 
 public abstract class Producto {
 
-    //vittoco nota, aqui colocamos final por que el codigo que se asigna es unico, por eso tampoco no tiene setter
+    //colocamos final por que el codigo que se asigna es unico, por eso tampoco no tiene setter
 private final String codigo;
 private String titulo;
 private String artista;
@@ -114,7 +114,7 @@ private Proveedor proveedor;
     public abstract double calcularPrecioFinal();
 
 
-    //vittoco nota, sirve para calcular mas de un producto, es decir si lleva 2 o mas
+    //Para calcular mas de un producto, es decir si lleva 2 o mas
     public double calcularPrecioFinal(int cantidad){
         return calcularPrecioFinal() * cantidad;
     }

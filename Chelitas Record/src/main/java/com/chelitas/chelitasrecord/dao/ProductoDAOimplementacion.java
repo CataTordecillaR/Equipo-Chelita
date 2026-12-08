@@ -306,6 +306,31 @@ public class ProductoDAOimplementacion implements ProductoDAO{
         throw  new IllegalArgumentException("El tipo de producto es desconocido.. ");
         }
     }
+    @Override
+    public List<Proveedor> listarProveedores() throws SQLException {
 
+        List<Proveedor> proveedores = new ArrayList<>();
+
+        String sql = "SELECT * FROM proveedor ORDER BY nombre";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql);
+             ResultSet resultado = consulta.executeQuery()) {
+
+            while (resultado.next()) {
+
+                Proveedor proveedor = new Proveedor(
+                        resultado.getInt("id_proveedor"),
+                        resultado.getString("telefono"),
+                        resultado.getString("pais"),
+                        resultado.getString("nombre")
+                );
+
+                proveedores.add(proveedor);
+            }
+        }
+
+        return proveedores;
+    }
 
 }

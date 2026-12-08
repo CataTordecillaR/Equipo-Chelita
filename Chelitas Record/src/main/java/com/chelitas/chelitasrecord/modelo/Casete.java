@@ -43,7 +43,7 @@ public class Casete extends Producto implements Coleccionable {
 
 
 
-    //vittoco nota, si la cinta es de metal cuesta mas
+    //si la cinta es de metal cuesta mas
     @Override
     public double calcularPrecioFinal() {
         double precio = getPrecioBase();

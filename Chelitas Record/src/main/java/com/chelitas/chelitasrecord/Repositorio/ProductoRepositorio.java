@@ -1,13 +1,15 @@
+
 package com.chelitas.chelitasrecord.Repositorio;
 
 import com.chelitas.chelitasrecord.dao.ProductoDAO;
 import com.chelitas.chelitasrecord.dao.ProductoDAOimplementacion;
 import com.chelitas.chelitasrecord.modelo.Producto;
+import com.chelitas.chelitasrecord.modelo.Proveedor;
 
 import java.sql.SQLException;
 import java.util.List;
 
-// Vittoco nota, el repositorio sirve para ver nombres, pero no mira que hay en la implementaciones
+//el repositorio sirve para ver nombres, pero no mira que hay en la implementaciones
 // es decir el repositorio, trabaja con el interface, pero no sabe como funciona
 
 public class ProductoRepositorio {
@@ -39,5 +41,9 @@ public class ProductoRepositorio {
 
     public List<Producto> buscar(String texto) throws SQLException {
         return dao.buscar(texto);
+    }
+
+    public List<Proveedor> obtenerProveedores() throws SQLException {
+        return dao.listarProveedores();
     }
 }

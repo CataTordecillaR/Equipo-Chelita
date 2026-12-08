@@ -3,11 +3,12 @@ package com.chelitas.chelitasrecord.dao;
 import com.chelitas.chelitasrecord.modelo.Producto;
 
 import java.sql.SQLException;
+import com.chelitas.chelitasrecord.modelo.Proveedor;
 import java.util.List;
 
 public interface ProductoDAO {
 
-    // Vittoco nota, el Dao  es la lista de acciones que se hacen en la bede
+    // el Dao  es la lista de acciones que se hacen en la bbdd
     //Ejemplo Eliminar,listar Trae, buscar encuentra texto similar
 
 
@@ -23,4 +24,5 @@ List<Producto> listar() throws SQLException;
 
 List<Producto> buscar(String texto) throws SQLException;
 
+List<Proveedor> listarProveedores() throws SQLException;
 }
