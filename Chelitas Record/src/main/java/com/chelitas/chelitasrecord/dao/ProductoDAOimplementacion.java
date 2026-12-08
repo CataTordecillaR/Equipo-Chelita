@@ -23,9 +23,9 @@ public class ProductoDAOimplementacion implements ProductoDAO{
 
         String tipo;
 
-        if (producto instanceof Vinilo){
+        if (producto instanceof Vinilo) {
             tipo = "VINILO";
-        }else if(producto instanceof CD){
+        } else if (producto instanceof CD) {
             tipo = "CD";
         } else if (producto instanceof Casete) {
             tipo = "CASETE";
@@ -35,22 +35,70 @@ public class ProductoDAOimplementacion implements ProductoDAO{
 
         String sql = "INSERT INTO producto (codigo, tipo, titulo, artista, anio_lanzamiento, precio_base, estado, id_proveedor) VALUES (?, ?, ?, ?, ?, ?, ?,?)";
 
-        try(Connection con = ConexionBD.conexionChelitas();
-            PreparedStatement consulta = con.prepareStatement(sql)){
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
             consulta.setString(1, producto.getCodigo());
             consulta.setString(2, tipo);
             consulta.setString(3, producto.getTitulo());
             consulta.setString(4, producto.getArtista());
             consulta.setInt(5, producto.getAnioLanzamiento());
-            consulta.setDouble(6,producto.getPrecioBase());
+            consulta.setDouble(6, producto.getPrecioBase());
             consulta.setString(7, producto.getEstado().name());
-            consulta.setInt(8,producto.getProveedor().getIdProveedor());
+            consulta.setInt(8, producto.getProveedor().getIdProveedor());
 
             consulta.executeUpdate();
+
+            if (producto instanceof Vinilo) {
+                Vinilo v = (Vinilo) producto;
+
+                String sqlVinilo = "INSERT INTO vinilo (codigo, rpm, pulgadas) VALUES (?, ?, ?)";
+
+                try (PreparedStatement consultaVinilo = con.prepareStatement(sqlVinilo)) {
+                    consultaVinilo.setString(1, v.getCodigo());
+                    consultaVinilo.setInt(2, v.getRpm());
+                    consultaVinilo.setInt(3, v.getPulgadas());
+                    consultaVinilo.executeUpdate();
+
+                }
+
+            } else if (producto instanceof CD) {
+                CD c = (CD) producto;
+
+                String sqlCd = "INSERT INTO cd (codigo, cantidad_discos, edicion) VALUES (?, ?, ?)";
+
+                try (PreparedStatement consultaCD = con.prepareStatement(sqlCd)) {
+                    consultaCD.setString(1, c.getCodigo());
+                    consultaCD.setInt(2, c.getCantidadDiscos());
+                    consultaCD.setString(3, c.getEdicion());
+                    consultaCD.executeUpdate();
+                }
+
+            } else if (producto instanceof Casete) {
+                Casete cas = (Casete) producto;
+
+                String sqlCasete = "INSERT INTO casete (codigo, tipo_cinta, duracion_min) VALUES (?, ?, ?)";
+
+                try (PreparedStatement consultaCasete = con.prepareStatement(sqlCasete)) {
+                    consultaCasete.setString(1, cas.getCodigo());
+                    consultaCasete.setString(2, cas.getTipoCinta());
+                    consultaCasete.setInt(3, cas.getDuracionMin());
+                    consultaCasete.executeUpdate();
+                }
+
+            } else {
+                AlbumDigital a = (AlbumDigital) producto;
+                String sqlDigital = "INSERT INTO album_digital (codigo, formato, tamano_mb) VALUES (?, ?, ?)";
+
+                try (PreparedStatement consultaDigital = con.prepareStatement(sqlDigital)) {
+                    consultaDigital.setString(1, a.getCodigo());
+                    consultaDigital.setString(2, a.getFormato());
+                    consultaDigital.setInt(3, a.getTamanoMB());
+                    consultaDigital.executeUpdate();
+                }
+
+            }
         }
     }
-
-
 
 
     @Override
