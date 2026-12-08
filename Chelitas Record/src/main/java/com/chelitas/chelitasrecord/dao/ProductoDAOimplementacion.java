@@ -4,7 +4,6 @@ import com.chelitas.chelitasrecord.modelo.Producto;
 import com.chelitas.chelitasrecord.modelo.Vinilo;
 import com.chelitas.chelitasrecord.modelo.CD;
 import com.chelitas.chelitasrecord.modelo.Casete;
-import com.chelitas.chelitasrecord.modelo.AlbumDigital;
 import com.chelitas.chelitasrecord.modelo.EstadoProducto;
 import com.chelitas.chelitasrecord.modelo.Proveedor;
 
@@ -30,7 +29,9 @@ public class ProductoDAOimplementacion implements ProductoDAO{
         } else if (producto instanceof Casete) {
             tipo = "CASETE";
         } else {
-            tipo = "DIGITAL";
+            throw new IllegalArgumentException(
+                    "Tipo de producto no válido"
+            );
         }
 
         String sql = "INSERT INTO producto (codigo, tipo, titulo, artista, anio_lanzamiento, precio_base, estado, id_proveedor) VALUES (?, ?, ?, ?, ?, ?, ?,?)";
@@ -83,17 +84,6 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                     consultaCasete.setString(2, cas.getTipoCinta());
                     consultaCasete.setInt(3, cas.getDuracionMin());
                     consultaCasete.executeUpdate();
-                }
-
-            } else {
-                AlbumDigital a = (AlbumDigital) producto;
-                String sqlDigital = "INSERT INTO album_digital (codigo, formato, tamano_mb) VALUES (?, ?, ?)";
-
-                try (PreparedStatement consultaDigital = con.prepareStatement(sqlDigital)) {
-                    consultaDigital.setString(1, a.getCodigo());
-                    consultaDigital.setString(2, a.getFormato());
-                    consultaDigital.setInt(3, a.getTamanoMB());
-                    consultaDigital.executeUpdate();
                 }
 
             }
@@ -155,17 +145,8 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                     consultaCasete.executeUpdate();
                 }
 
-            } else {
-                AlbumDigital a = (AlbumDigital) producto;
-                String sqlDigital = "UPDATE album_digital SET formato = ?, tamano_mb = ? WHERE codigo = ? ";
-
-                try (PreparedStatement consultaDigital = con.prepareStatement(sqlDigital)) {
-                    consultaDigital.setString(1, a.getFormato());
-                    consultaDigital.setInt(2, a.getTamanoMB());
-                    consultaDigital.setString(3, a.getCodigo());
-                    consultaDigital.executeUpdate();
-                }
             }
+
         }
     }
 
@@ -315,17 +296,6 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                 }
             }
 
-        }else if (tipo.equals("DIGITAL")) {
-            String sql = "SELECT * FROM album_digital WHERE codigo = ?";
-            try(PreparedStatement consulta = con.prepareStatement(sql)){
-                consulta.setString(1, codigo);
-
-                try(ResultSet datos = consulta.executeQuery()){
-                datos.next();
-                return new AlbumDigital(codigo, titulo, artista, anio, precio, estado, proveedor, datos.getString("formato"), datos.getInt("tamano_mb"));
-
-                }
-            }
 
         }else {
         throw  new IllegalArgumentException("El tipo de producto es desconocido.. ");

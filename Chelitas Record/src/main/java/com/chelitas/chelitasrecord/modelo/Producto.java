@@ -14,8 +14,8 @@ private Proveedor proveedor;
 
     public Producto(String codigo, String titulo, String artista, int anioLanzamiento, double precioBase, EstadoProducto estado, Proveedor proveedor) {
 
-        if (codigo == null || !codigo.matches("(VIN|CD|CAS|DIG)-[0-9]{4}")){
-            throw new IllegalArgumentException("El Registro debe ser, VIN-0001, CD-0001, CAS-0001, DIG-0001");
+        if (codigo == null || !codigo.matches("(VIN|CD|CAS)-[0-9]{4}")){
+            throw new IllegalArgumentException("El Registro debe ser, VIN-0001, CD-0001, CAS-0001");
         }
 
         this.codigo = codigo;
