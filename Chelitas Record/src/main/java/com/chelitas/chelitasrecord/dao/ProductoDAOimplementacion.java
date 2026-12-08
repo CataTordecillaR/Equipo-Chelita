@@ -212,21 +212,26 @@ public class ProductoDAOimplementacion implements ProductoDAO{
     public List<Producto> buscar(String texto) throws SQLException {
 
         List<Producto> productos = new ArrayList<>();
-        String sql = "SELECT * FROM producto WHERE titulo LIKE ? OR artista like ? ORDER BY codigo";
 
-        try(Connection con = ConexionBD.conexionChelitas();
-            PreparedStatement consulta = con.prepareStatement(sql)){
+        String sql = "SELECT producto.* FROM producto " +
+                "JOIN proveedor ON producto.id_proveedor = proveedor.id_proveedor " +
+                "WHERE producto.codigo LIKE ? " +
+                "OR proveedor.nombre LIKE ? " +
+                "ORDER BY producto.codigo";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
 
             consulta.setString(1, "%" + texto + "%");
             consulta.setString(2, "%" + texto + "%");
 
-            try(ResultSet resultado = consulta.executeQuery()){
-                while(resultado.next()){
+            try (ResultSet resultado = consulta.executeQuery()) {
+                while (resultado.next()) {
                     productos.add(crearProducto(con, resultado));
                 }
             }
-
         }
+
         return productos;
     }
 

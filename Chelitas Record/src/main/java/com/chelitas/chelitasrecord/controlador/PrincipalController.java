@@ -53,6 +53,11 @@ public class PrincipalController {
 
         tablaProductos.setItems(listaProductos);
         cargarProductos();
+
+        campoBuscar.textProperty().addListener((observable, valorAnterior, valorNuevo) -> {
+            buscarProductos(valorNuevo);
+        });
+
     }
 
     private void cargarProductos() {
@@ -61,6 +66,19 @@ public class PrincipalController {
             etiquetaMensaje.setText("");
         } catch (SQLException e) {
             etiquetaMensaje.setText("Error de base de datos: " + e.getMessage());
+        }
+    }
+
+    private void buscarProductos(String texto) {
+        try {
+            if (texto == null || texto.trim().isEmpty()) {
+                cargarProductos();
+            } else {
+                listaProductos.setAll(repositorio.buscar(texto.trim()));
+                etiquetaMensaje.setText("");
+            }
+        } catch (SQLException e) {
+            etiquetaMensaje.setText("Error al buscar: " + e.getMessage());
         }
     }
 
