@@ -119,11 +119,55 @@ public class ProductoDAOimplementacion implements ProductoDAO{
 
             consulta.executeUpdate();
 
+            if(producto instanceof Vinilo){
+                Vinilo v = (Vinilo) producto;
+                String sqlVinilo = "UPDATE vinilo SET rpm = ?, pulgadas = ? WHERE codigo = ?";
 
+                try(PreparedStatement consultaVinilo = con.prepareStatement(sqlVinilo)){
+                    consultaVinilo.setInt(1, v.getRpm());
+                    consultaVinilo.setInt(2, v.getPulgadas());
+                    consultaVinilo.setString(3, v.getCodigo());
+                    consultaVinilo.executeUpdate();
+
+                }
+
+            }else if (producto instanceof CD) {
+                CD c = (CD) producto;
+
+                String sqlCd = "UPDATE cd SET cantidad_discos = ?, edicion = ? WHERE codigo = ?";
+
+                try (PreparedStatement consultaCD = con.prepareStatement(sqlCd)) {
+                    consultaCD.setInt(1, c.getCantidadDiscos());
+                    consultaCD.setString(2, c.getEdicion());
+                    consultaCD.setString(3, c.getCodigo());
+                    consultaCD.executeUpdate();
+                }
+
+            } else if (producto instanceof Casete) {
+                Casete cas = (Casete) producto;
+
+                String sqlCasete = "UPDATE casete SET tipo_cinta = ?, duracion_min = ? WHERE codigo = ?";
+
+                try (PreparedStatement consultaCasete = con.prepareStatement(sqlCasete)) {
+                    consultaCasete.setString(1, cas.getTipoCinta());
+                    consultaCasete.setInt(2, cas.getDuracionMin());
+                    consultaCasete.setString(3, cas.getCodigo());
+                    consultaCasete.executeUpdate();
+                }
+
+            } else {
+                AlbumDigital a = (AlbumDigital) producto;
+                String sqlDigital = "UPDATE album_digital SET formato = ?, tamano_mb = ? WHERE codigo = ? ";
+
+                try (PreparedStatement consultaDigital = con.prepareStatement(sqlDigital)) {
+                    consultaDigital.setString(1, a.getFormato());
+                    consultaDigital.setInt(2, a.getTamanoMB());
+                    consultaDigital.setString(3, a.getCodigo());
+                    consultaDigital.executeUpdate();
+                }
+            }
         }
-
     }
-
 
 
 
