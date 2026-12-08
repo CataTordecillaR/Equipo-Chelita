@@ -10,6 +10,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 import java.sql.SQLException;
 
@@ -84,6 +88,22 @@ public class PrincipalController {
 
     @FXML
     void onAgregarClick() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/chelitas/chelitasrecord/registro_producto_vista.fxml"
+                    )
+            );
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Registrar producto");
+            ventana.setScene(new Scene(loader.load()));
+            ventana.show();
+
+        } catch (IOException e) {
+            etiquetaMensaje.setText("Error al abrir el formulario");
+            e.printStackTrace();
+        }
     }
 
     @FXML
