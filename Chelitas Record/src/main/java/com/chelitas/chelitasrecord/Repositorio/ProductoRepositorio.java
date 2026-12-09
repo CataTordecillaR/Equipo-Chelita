@@ -5,7 +5,7 @@ import com.chelitas.chelitasrecord.dao.ProductoDAO;
 import com.chelitas.chelitasrecord.dao.ProductoDAOimplementacion;
 import com.chelitas.chelitasrecord.modelo.Producto;
 import com.chelitas.chelitasrecord.modelo.Proveedor;
-
+import com.chelitas.chelitasrecord.modelo.EstadoProducto;
 import java.sql.SQLException;
 import java.util.List;
 
@@ -49,5 +49,29 @@ public class ProductoRepositorio {
 
     public void guardarProveedor(Proveedor proveedor) throws SQLException {
         dao.insertarProveedor(proveedor);
+    }
+
+    public void cambiarEstado(String codigo, EstadoProducto nuevoEstado)
+            throws SQLException {
+
+        Producto producto = dao.buscarPorCodigo(codigo);
+
+        if (producto == null) {
+            throw new IllegalArgumentException("El producto no existe");
+        }
+
+        EstadoProducto estadoActual = producto.getEstado();
+
+        if (estadoActual == EstadoProducto.VENDIDO) {
+            throw new IllegalArgumentException(
+                    "El producto ya se encuentra vendido");
+        }
+
+        if (nuevoEstado != estadoActual.siguienteEstado()) {
+            throw new IllegalArgumentException(
+                    "No se permite saltar ni retroceder estados");
+        }
+
+        dao.actualizarEstado(codigo, nuevoEstado);
     }
 }

@@ -16,6 +16,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import com.chelitas.chelitasrecord.modelo.EstadoProducto;
 
 import java.sql.SQLException;
 
@@ -188,6 +189,54 @@ public class PrincipalController {
                 etiquetaMensaje.setText("Error al eliminar el producto");
 
                 e.printStackTrace();
+            }
+        }
+    }
+
+    @FXML
+    void onCambiarEstadoClick() {
+
+        Producto seleccionado = tablaProductos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            etiquetaMensaje.setText("Debe seleccionar un producto");
+            return;
+        }
+
+        EstadoProducto estadoActual = seleccionado.getEstado();
+
+        if (estadoActual == EstadoProducto.VENDIDO) {
+            etiquetaMensaje.setText("El producto ya se encuentra vendido");
+            return;
+        }
+
+        EstadoProducto nuevoEstado = estadoActual.siguienteEstado();
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmacion.setTitle("Cambiar estado");
+        confirmacion.setHeaderText("Confirmar cambio de estado");
+
+        confirmacion.setContentText(
+                "Producto: " + seleccionado.getCodigo()
+                        + "\nEstado actual: " + estadoActual
+                        + "\nNuevo estado: " + nuevoEstado
+        );
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                == ButtonType.OK) {
+
+            try {
+                repositorio.cambiarEstado(
+                        seleccionado.getCodigo(), nuevoEstado);
+
+                buscarProductos(campoBuscar.getText());
+
+                etiquetaMensaje.setText("Estado actualizado correctamente");
+
+            } catch (IllegalArgumentException | SQLException e) {
+                etiquetaMensaje.setText(e.getMessage());
             }
         }
     }

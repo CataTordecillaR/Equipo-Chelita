@@ -5,6 +5,7 @@ import com.chelitas.chelitasrecord.modelo.Producto;
 import java.sql.SQLException;
 import com.chelitas.chelitasrecord.modelo.Proveedor;
 import java.util.List;
+import com.chelitas.chelitasrecord.modelo.EstadoProducto;
 
 public interface ProductoDAO {
 
@@ -15,6 +16,9 @@ public interface ProductoDAO {
 void insertar (Producto producto) throws SQLException;
 
 void actualizar(Producto producto) throws SQLException;
+
+    void actualizarEstado(String codigo, EstadoProducto estado)
+            throws SQLException;
 
 void eliminar(String codigo) throws SQLException;
 

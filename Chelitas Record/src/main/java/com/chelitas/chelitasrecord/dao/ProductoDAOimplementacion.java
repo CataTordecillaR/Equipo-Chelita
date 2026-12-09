@@ -349,4 +349,24 @@ public class ProductoDAOimplementacion implements ProductoDAO{
         }
     }
 
+    @Override
+    public void actualizarEstado(String codigo, EstadoProducto estado)
+            throws SQLException {
+
+        String sql = "UPDATE producto SET estado = ? WHERE codigo = ?";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
+
+            consulta.setString(1, estado.name());
+            consulta.setString(2, codigo);
+
+            int filas = consulta.executeUpdate();
+
+            if (filas == 0) {
+                throw new SQLException("No se encontro el producto");
+            }
+        }
+    }
+
 }
