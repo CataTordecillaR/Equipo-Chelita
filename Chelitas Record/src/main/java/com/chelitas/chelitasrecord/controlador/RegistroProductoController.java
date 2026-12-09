@@ -13,6 +13,8 @@ public class RegistroProductoController {
 
     private ProductoRepositorio repositorio = new ProductoRepositorio();
 
+    private Producto productoEnEdicion;
+
     @FXML
     private ComboBox<String> comboTipo;
 
@@ -113,7 +115,13 @@ public class RegistroProductoController {
 
             Proveedor proveedor = comboProveedor.getValue();
 
-            EstadoProducto estado = EstadoProducto.INGRESADO;
+            EstadoProducto estado;
+
+            if (productoEnEdicion == null) {
+                estado = EstadoProducto.INGRESADO;
+            } else {
+                estado = productoEnEdicion.getEstado();
+            }
 
             Producto producto;
 
@@ -162,7 +170,11 @@ public class RegistroProductoController {
                 );
             }
 
-            repositorio.guardar(producto);
+            if (productoEnEdicion == null) {
+                repositorio.guardar(producto);
+            } else {
+                repositorio.modificar(producto);
+            }
 
             Stage ventana = (Stage) comboTipo.getScene().getWindow();
             ventana.close();
@@ -190,4 +202,68 @@ public class RegistroProductoController {
         Stage ventana = (Stage) comboTipo.getScene().getWindow();
         ventana.close();
     }
+
+    public void cargarProducto(Producto producto) {
+
+        productoEnEdicion = producto;
+
+        campoCodigo.setText(producto.getCodigo());
+        campoTitulo.setText(producto.getTitulo());
+        campoArtista.setText(producto.getArtista());
+
+        campoAnio.setText(
+                String.valueOf(producto.getAnioLanzamiento())
+        );
+
+        campoPrecio.setText(
+                String.valueOf(producto.getPrecioBase())
+        );
+
+        for (Proveedor proveedor : comboProveedor.getItems()) {
+
+            if (proveedor.getIdProveedor() ==
+                    producto.getProveedor().getIdProveedor()) {
+
+                comboProveedor.setValue(proveedor);
+                break;
+            }
+        }
+
+        if (producto instanceof Vinilo vinilo) {
+
+            comboTipo.setValue("Vinilo");
+
+            campoRpm.setText(String.valueOf(vinilo.getRpm()));
+
+            campoPulgadas.setText(
+                    String.valueOf(vinilo.getPulgadas())
+            );
+
+        } else if (producto instanceof CD cd) {
+
+            comboTipo.setValue("CD");
+
+            campoCantidadDiscos.setText(
+                    String.valueOf(cd.getCantidadDiscos())
+            );
+
+            campoEdicion.setText(cd.getEdicion());
+
+        } else if (producto instanceof Casete casete) {
+
+            comboTipo.setValue("Casete");
+
+            campoTipoCinta.setText(casete.getTipoCinta());
+
+            campoDuracion.setText(
+                    String.valueOf(casete.getDuracionMin())
+            );
+        }
+
+        habilitarCampos();
+
+        campoCodigo.setDisable(true);
+        comboTipo.setDisable(true);
+    }
+
 }

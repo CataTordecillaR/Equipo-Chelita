@@ -113,6 +113,40 @@ public class PrincipalController {
 
     @FXML
     void onEditarClick() {
+
+        Producto seleccionado = tablaProductos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            etiquetaMensaje.setText("Debe seleccionar un producto");
+            return;
+        }
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/chelitas/chelitasrecord/registro_producto_vista.fxml"
+                    )
+            );
+
+            Scene escena = new Scene(loader.load());
+
+            RegistroProductoController controlador = loader.getController();
+
+            controlador.cargarProducto(seleccionado);
+
+            Stage ventana = new Stage();
+            ventana.setTitle("Editar producto");
+            ventana.setScene(escena);
+            ventana.showAndWait();
+
+            cargarProductos();
+
+        } catch (IOException e) {
+            etiquetaMensaje.setText("Error al abrir el formulario");
+            e.printStackTrace();
+        }
     }
 
     @FXML
