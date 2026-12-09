@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="320.0" prefWidth="400.0" spacing="15.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProveedorController">
+<VBox alignment="CENTER" prefHeight="320.0" prefWidth="400.0" spacing="15.0"  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProveedorController">
    <padding>
       <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
    </padding>
