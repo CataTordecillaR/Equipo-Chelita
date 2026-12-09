@@ -14,6 +14,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import java.io.IOException;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 import java.sql.SQLException;
 
@@ -151,5 +153,42 @@ public class PrincipalController {
 
     @FXML
     void onEliminarClick() {
+
+        Producto seleccionado = tablaProductos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            etiquetaMensaje.setText("Debe seleccionar un producto");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+
+        confirmacion.setTitle("Eliminar producto");
+        confirmacion.setHeaderText("Confirmar eliminación");
+
+        confirmacion.setContentText(
+                "¿Está seguro de eliminar el producto "
+                        + seleccionado.getCodigo() + "?"
+        );
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                == ButtonType.OK) {
+
+            try {
+
+                repositorio.eliminar(seleccionado.getCodigo());
+
+                cargarProductos();
+
+                etiquetaMensaje.setText("Producto eliminado correctamente");
+
+            } catch (SQLException e) {
+
+                etiquetaMensaje.setText("Error al eliminar el producto");
+
+                e.printStackTrace();
+            }
+        }
     }
 }
