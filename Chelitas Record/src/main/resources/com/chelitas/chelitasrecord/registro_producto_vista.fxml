@@ -1,117 +1,105 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProductoController"
-      alignment="CENTER"
-      spacing="12"
-      prefWidth="500"
-      prefHeight="650">
+<VBox alignment="CENTER" prefHeight="650" prefWidth="500" spacing="12" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProductoController">
 
     <padding>
-        <Insets top="20" bottom="20" left="25" right="25"/>
+        <Insets bottom="20" left="25" right="25" top="20" />
     </padding>
 
-    <Label text="Registro de producto"
-           style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+    <Label style="-fx-font-size: 22px; -fx-font-weight: bold;" text="Registro de producto" />
 
-    <Separator/>
-
-    <GridPane hgap="15" vgap="10">
-
-        <Label text="Tipo de producto:" GridPane.rowIndex="0"/>
-        <ComboBox fx:id="comboTipo"
-                  prefWidth="250"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="0"/>
-
-        <Label text="Código:" GridPane.rowIndex="1"/>
-        <TextField fx:id="campoCodigo"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="1"/>
-
-        <Label text="Título:" GridPane.rowIndex="2"/>
-        <TextField fx:id="campoTitulo"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="2"/>
-
-        <Label text="Artista:" GridPane.rowIndex="3"/>
-        <TextField fx:id="campoArtista"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="3"/>
-
-        <Label text="Año de lanzamiento:" GridPane.rowIndex="4"/>
-        <TextField fx:id="campoAnio"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="4"/>
-
-        <Label text="Precio base:" GridPane.rowIndex="5"/>
-        <TextField fx:id="campoPrecio"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="5"/>
-
-        <Label text="Proveedor:" GridPane.rowIndex="6"/>
-        <ComboBox fx:id="comboProveedor"
-                  prefWidth="250"
-                  GridPane.columnIndex="1"
-                  GridPane.rowIndex="6"/>
-
-    </GridPane>
-
-    <Separator/>
-
-    <Label text="Características específicas"
-           style="-fx-font-weight: bold;"/>
+    <Separator />
 
     <GridPane hgap="15" vgap="10">
 
-        <Label text="RPM:" GridPane.rowIndex="0"/>
-        <TextField fx:id="campoRpm"
-                   disable="true"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="0"/>
+        <Label text="Tipo de producto:" GridPane.rowIndex="0" />
+        <ComboBox fx:id="comboTipo" prefWidth="250" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-        <Label text="Pulgadas:" GridPane.rowIndex="1"/>
-        <TextField fx:id="campoPulgadas"
-                   disable="true"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="1"/>
+        <Label text="Código:" GridPane.rowIndex="1" />
+        <TextField fx:id="campoCodigo" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-        <Label text="Cantidad de discos:" GridPane.rowIndex="2"/>
-        <TextField fx:id="campoCantidadDiscos"
-                   disable="true"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="2"/>
+        <Label text="Título:" GridPane.rowIndex="2" />
+        <TextField fx:id="campoTitulo" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-        <Label text="Edición:" GridPane.rowIndex="3"/>
-        <TextField fx:id="campoEdicion"
-                   disable="true"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="3"/>
+        <Label text="Artista:" GridPane.rowIndex="3" />
+        <TextField fx:id="campoArtista" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-        <Label text="Tipo de cinta:" GridPane.rowIndex="4"/>
-        <TextField fx:id="campoTipoCinta"
-                   disable="true"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="4"/>
+        <Label text="Año de lanzamiento:" GridPane.rowIndex="4" />
+        <TextField fx:id="campoAnio" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-        <Label text="Duración en minutos:" GridPane.rowIndex="5"/>
-        <TextField fx:id="campoDuracion"
-                   disable="true"
-                   GridPane.columnIndex="1"
-                   GridPane.rowIndex="5"/>
+        <Label text="Precio base:" GridPane.rowIndex="5" />
+        <TextField fx:id="campoPrecio" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+        <Label text="Proveedor:" GridPane.rowIndex="6" />
+      <HBox prefHeight="28.0" prefWidth="80.0" spacing="8.0" GridPane.columnIndex="1" GridPane.rowIndex="6">
+         <children>
+              <ComboBox fx:id="comboProveedor" prefWidth="170.0" />
+            <Button fx:id="botonNuevoProveedor" minWidth="80.0" mnemonicParsing="false" onAction="#onNuevoProveedorClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-guardar" text="+ Nuevo" />
+         </children>
+      </HBox>
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
 
     </GridPane>
 
-    <Label fx:id="etiquetaMensaje"/>
+    <Separator />
+
+    <Label style="-fx-font-weight: bold;" text="Características específicas" />
+
+    <GridPane hgap="15" vgap="10">
+
+        <Label text="RPM:" GridPane.rowIndex="0" />
+        <TextField fx:id="campoRpm" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="Pulgadas:" GridPane.rowIndex="1" />
+        <TextField fx:id="campoPulgadas" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+        <Label text="Cantidad de discos:" GridPane.rowIndex="2" />
+        <TextField fx:id="campoCantidadDiscos" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="Edición:" GridPane.rowIndex="3" />
+        <TextField fx:id="campoEdicion" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="Tipo de cinta:" GridPane.rowIndex="4" />
+        <TextField fx:id="campoTipoCinta" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+        <Label text="Duración en minutos:" GridPane.rowIndex="5" />
+        <TextField fx:id="campoDuracion" disable="true" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+
+    </GridPane>
+
+    <Label fx:id="etiquetaMensaje" />
 
     <HBox alignment="CENTER" spacing="15">
-        <Button text="Guardar" onAction="#onGuardarClick"/>
-        <Button text="Cancelar" onAction="#onCancelarClick"/>
+        <Button onAction="#onGuardarClick" styleClass="boton-guardar" text="Guardar" />
+        <Button onAction="#onCancelarClick" styleClass="boton-cancelar" text="Cancelar" />
     </HBox>
 
 </VBox>

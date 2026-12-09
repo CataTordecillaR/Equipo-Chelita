@@ -8,6 +8,11 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import java.sql.SQLException;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import java.io.IOException;
 
 public class RegistroProductoController {
 
@@ -201,6 +206,42 @@ public class RegistroProductoController {
     private void onCancelarClick() {
         Stage ventana = (Stage) comboTipo.getScene().getWindow();
         ventana.close();
+    }
+
+    @FXML
+    private void onNuevoProveedorClick() {
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/chelitas/chelitasrecord/registro_proveedor_vista.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle("Registro de proveedor");
+            ventana.setScene(new Scene(root));
+
+            ventana.initOwner(comboProveedor.getScene().getWindow());
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.setResizable(false);
+
+            ventana.showAndWait();
+
+            cargarProveedores();
+
+        } catch (IOException e) {
+
+            etiquetaMensaje.setStyle("-fx-text-fill: red;");
+            etiquetaMensaje.setText("Error al abrir el registro de proveedor");
+
+            e.printStackTrace();
+        }
     }
 
     public void cargarProducto(Producto producto) {
