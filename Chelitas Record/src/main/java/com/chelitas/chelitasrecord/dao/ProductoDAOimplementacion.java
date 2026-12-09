@@ -333,4 +333,20 @@ public class ProductoDAOimplementacion implements ProductoDAO{
         return proveedores;
     }
 
+    @Override
+    public void insertarProveedor(Proveedor proveedor) throws SQLException {
+
+        String sql = "INSERT INTO proveedor (nombre, pais, telefono) VALUES (?, ?, ?)";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
+
+            consulta.setString(1, proveedor.getNombre());
+            consulta.setString(2, proveedor.getPais());
+            consulta.setString(3, proveedor.getTelefono());
+
+            consulta.executeUpdate();
+        }
+    }
+
 }

@@ -25,4 +25,6 @@ List<Producto> listar() throws SQLException;
 List<Producto> buscar(String texto) throws SQLException;
 
 List<Proveedor> listarProveedores() throws SQLException;
+
+void insertarProveedor(Proveedor proveedor) throws SQLException;
 }

@@ -46,4 +46,8 @@ public class ProductoRepositorio {
     public List<Proveedor> obtenerProveedores() throws SQLException {
         return dao.listarProveedores();
     }
+
+    public void guardarProveedor(Proveedor proveedor) throws SQLException {
+        dao.insertarProveedor(proveedor);
+    }
 }
