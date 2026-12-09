@@ -1,12 +1,8 @@
 .root {
     -fx-font-family: "System";
-    -fx-font-size: 12px;
     -fx-background-color: #f4f4f4;
 }
 
-.label {
-    -fx-text-fill: #333333;
-}
 
 .text-field, .password-field {
     -fx-background-radius: 3px;
