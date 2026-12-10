@@ -28,22 +28,7 @@ USE chelitas_record;
 
 -- --------------------------------------------------------
 
---
--- Table structure for table `album_digital`
---
 
-CREATE TABLE `album_digital` (
-  `codigo` varchar(8) NOT NULL,
-  `formato` varchar(10) NOT NULL,
-  `tamano_mb` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `album_digital`
---
-
-INSERT INTO `album_digital` (`codigo`, `formato`, `tamano_mb`) VALUES
-('DIG-0001', 'FLAC', 800);
 
 -- --------------------------------------------------------
 
@@ -107,7 +92,6 @@ CREATE TABLE `producto` (
 INSERT INTO `producto` (`codigo`, `tipo`, `titulo`, `artista`, `anio_lanzamiento`, `precio_base`, `estado`, `id_proveedor`) VALUES
 ('CAS-0001', 'CASETE', 'Nevermind', 'Nirvana', 1991, 8000.00, 'INGRESADO', 1),
 ('CD-0001', 'CD', 'Abbey Road', 'The Beatles', 1969, 10000.00, 'DISPONIBLE', 1),
-('DIG-0001', 'DIGITAL', 'Random Access Memories', 'Daft Punk', 2013, 5000.00, 'INGRESADO', 1),
 ('VIN-0001', 'VINILO', 'Thriller', 'Michael Jackson', 1982, 15000.00, 'INGRESADO', 1);
 
 -- --------------------------------------------------------
@@ -172,11 +156,6 @@ INSERT INTO `vinilo` (`codigo`, `rpm`, `pulgadas`) VALUES
 -- Indexes for dumped tables
 --
 
---
--- Indexes for table `album_digital`
---
-ALTER TABLE `album_digital`
-  ADD PRIMARY KEY (`codigo`);
 
 --
 -- Indexes for table `casete`
@@ -236,11 +215,6 @@ ALTER TABLE `usuario`
 -- Constraints for dumped tables
 --
 
---
--- Constraints for table `album_digital`
---
-ALTER TABLE `album_digital`
-  ADD CONSTRAINT `album_digital_ibfk_1` FOREIGN KEY (`codigo`) REFERENCES `producto` (`codigo`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `casete`

@@ -1,9 +1,26 @@
 package com.chelitas.chelitasrecord.modelo;
 
-
-// vitoco nota, utilizamos enum, para dar una lista cerrada de opciones y asi evitamos errores en escritura
 public enum EstadoProducto {
 
-    INGRESADO, DISPONIBLE, RESERVADO, VENDIDO
+    INGRESADO,
+    DISPONIBLE,
+    RESERVADO,
+    VENDIDO;
 
+    public EstadoProducto siguienteEstado() {
+        switch (this) {
+            case INGRESADO:
+                return DISPONIBLE;
+
+            case DISPONIBLE:
+                return RESERVADO;
+
+            case RESERVADO:
+                return VENDIDO;
+
+            default:
+                throw new IllegalStateException(
+                        "El producto ya se encuentra vendido");
+        }
+    }
 }

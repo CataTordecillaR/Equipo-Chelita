@@ -11,7 +11,7 @@ public class Vinilo extends Producto implements Coleccionable {
         super(codigo, titulo, artista, anioLanzamiento, precioBase, estado, proveedor);
 
 
-        // vittoco nota, si el codigo NO inicia con VIN, da la excpecion
+        //si el codigo NO inicia con VIN, da la excpecion
        if (!codigo.startsWith("VIN")){
            throw new IllegalArgumentException("El codigo debe iniciar con VIN");
        }
@@ -50,12 +50,12 @@ public class Vinilo extends Producto implements Coleccionable {
     public double calcularPrecioFinal() {
         double precio = getPrecioBase();
 
-        //vittoco nota, si las pulgadas son 12 o mas, cuesta mas
+        //si las pulgadas son 12 o mas, cuesta mas
         if(pulgadas == 12){
             precio = precio + 2000;
         }
 
-        // vittoco nota, aqui si igual a 78 o mas, se cobra un extra
+        //si igual a 78 o mas, se cobra un extra
         if (rpm == 78){
             precio = precio + 3000;
         }

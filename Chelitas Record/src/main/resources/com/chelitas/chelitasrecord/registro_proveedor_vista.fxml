@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" prefHeight="320.0" prefWidth="400.0" spacing="15.0"  xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProveedorController">
+   <padding>
+      <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+   </padding>
+   <children>
+      <Label styleClass="nombre-tienda" text="CHELITA RECORD" />
+      <Label text="Registro de Proveedor">
+         <font>
+            <Font name="System Bold" size="22.0" />
+         </font>
+      </Label>
+      <Separator prefWidth="200.0" />
+      <GridPane hgap="15.0" vgap="12.0">
+        <columnConstraints>
+          <ColumnConstraints hgrow="NEVER" minWidth="10.0" percentWidth="25.0" prefWidth="100.0" />
+          <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="100.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <Label text="Nombre:" />
+            <Label text="País:" GridPane.rowIndex="1" />
+            <Label text="Teléfono:" GridPane.rowIndex="2" />
+            <TextField fx:id="campoNombre" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="Nombre del proveedor" GridPane.columnIndex="1" />
+            <TextField fx:id="campoPais" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="País de origen" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <TextField fx:id="campoTelefono" maxWidth="1.7976931348623157E308" prefHeight="32.0" promptText="Número de contacto" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         </children>
+      </GridPane>
+      <Label fx:id="etiquetaMensaje" />
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#onGuardarClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-guardar" text="Guardar" />
+            <Button mnemonicParsing="false" onAction="#onCancelarClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-cancelar" text="Cancelar" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

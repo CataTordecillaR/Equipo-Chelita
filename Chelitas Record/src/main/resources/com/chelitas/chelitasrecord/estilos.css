@@ -1,0 +1,22 @@
+.root {
+    -fx-font-family: "System";
+    -fx-background-color: #f4f4f4;
+}
+
+
+.text-field, .password-field {
+    -fx-background-radius: 3px;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.boton-guardar, .boton-cancelar {
+    -fx-background-radius: 3px;
+}
+
+.nombre-tienda {
+    -fx-text-fill: #333333;
+    -fx-font-weight: bold;
+}

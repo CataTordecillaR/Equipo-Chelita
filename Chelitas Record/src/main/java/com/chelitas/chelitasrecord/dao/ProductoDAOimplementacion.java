@@ -4,7 +4,6 @@ import com.chelitas.chelitasrecord.modelo.Producto;
 import com.chelitas.chelitasrecord.modelo.Vinilo;
 import com.chelitas.chelitasrecord.modelo.CD;
 import com.chelitas.chelitasrecord.modelo.Casete;
-import com.chelitas.chelitasrecord.modelo.AlbumDigital;
 import com.chelitas.chelitasrecord.modelo.EstadoProducto;
 import com.chelitas.chelitasrecord.modelo.Proveedor;
 
@@ -30,7 +29,9 @@ public class ProductoDAOimplementacion implements ProductoDAO{
         } else if (producto instanceof Casete) {
             tipo = "CASETE";
         } else {
-            tipo = "DIGITAL";
+            throw new IllegalArgumentException(
+                    "Tipo de producto no válido"
+            );
         }
 
         String sql = "INSERT INTO producto (codigo, tipo, titulo, artista, anio_lanzamiento, precio_base, estado, id_proveedor) VALUES (?, ?, ?, ?, ?, ?, ?,?)";
@@ -83,17 +84,6 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                     consultaCasete.setString(2, cas.getTipoCinta());
                     consultaCasete.setInt(3, cas.getDuracionMin());
                     consultaCasete.executeUpdate();
-                }
-
-            } else {
-                AlbumDigital a = (AlbumDigital) producto;
-                String sqlDigital = "INSERT INTO album_digital (codigo, formato, tamano_mb) VALUES (?, ?, ?)";
-
-                try (PreparedStatement consultaDigital = con.prepareStatement(sqlDigital)) {
-                    consultaDigital.setString(1, a.getCodigo());
-                    consultaDigital.setString(2, a.getFormato());
-                    consultaDigital.setInt(3, a.getTamanoMB());
-                    consultaDigital.executeUpdate();
                 }
 
             }
@@ -155,17 +145,8 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                     consultaCasete.executeUpdate();
                 }
 
-            } else {
-                AlbumDigital a = (AlbumDigital) producto;
-                String sqlDigital = "UPDATE album_digital SET formato = ?, tamano_mb = ? WHERE codigo = ? ";
-
-                try (PreparedStatement consultaDigital = con.prepareStatement(sqlDigital)) {
-                    consultaDigital.setString(1, a.getFormato());
-                    consultaDigital.setInt(2, a.getTamanoMB());
-                    consultaDigital.setString(3, a.getCodigo());
-                    consultaDigital.executeUpdate();
-                }
             }
+
         }
     }
 
@@ -231,21 +212,30 @@ public class ProductoDAOimplementacion implements ProductoDAO{
     public List<Producto> buscar(String texto) throws SQLException {
 
         List<Producto> productos = new ArrayList<>();
-        String sql = "SELECT * FROM producto WHERE titulo LIKE ? OR artista like ? ORDER BY codigo";
 
-        try(Connection con = ConexionBD.conexionChelitas();
-            PreparedStatement consulta = con.prepareStatement(sql)){
+        String sql = "SELECT producto.* FROM producto " +
+                "JOIN proveedor ON producto.id_proveedor = proveedor.id_proveedor " +
+                "WHERE producto.codigo LIKE ? " +
+                "OR proveedor.nombre LIKE ? " +
+                "OR producto.titulo LIKE ? " +
+                "OR producto.artista LIKE ? " +
+                "ORDER BY producto.codigo";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
 
             consulta.setString(1, "%" + texto + "%");
             consulta.setString(2, "%" + texto + "%");
+            consulta.setString(3, "%" + texto + "%");
+            consulta.setString(4, "%" + texto + "%");
 
-            try(ResultSet resultado = consulta.executeQuery()){
-                while(resultado.next()){
+            try (ResultSet resultado = consulta.executeQuery()) {
+                while (resultado.next()) {
                     productos.add(crearProducto(con, resultado));
                 }
             }
-
         }
+
         return productos;
     }
 
@@ -315,22 +305,72 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                 }
             }
 
-        }else if (tipo.equals("DIGITAL")) {
-            String sql = "SELECT * FROM album_digital WHERE codigo = ?";
-            try(PreparedStatement consulta = con.prepareStatement(sql)){
-                consulta.setString(1, codigo);
-
-                try(ResultSet datos = consulta.executeQuery()){
-                datos.next();
-                return new AlbumDigital(codigo, titulo, artista, anio, precio, estado, proveedor, datos.getString("formato"), datos.getInt("tamano_mb"));
-
-                }
-            }
 
         }else {
         throw  new IllegalArgumentException("El tipo de producto es desconocido.. ");
         }
     }
+    @Override
+    public List<Proveedor> listarProveedores() throws SQLException {
 
+        List<Proveedor> proveedores = new ArrayList<>();
+
+        String sql = "SELECT * FROM proveedor ORDER BY nombre";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql);
+             ResultSet resultado = consulta.executeQuery()) {
+
+            while (resultado.next()) {
+
+                Proveedor proveedor = new Proveedor(
+                        resultado.getInt("id_proveedor"),
+                        resultado.getString("telefono"),
+                        resultado.getString("pais"),
+                        resultado.getString("nombre")
+                );
+
+                proveedores.add(proveedor);
+            }
+        }
+
+        return proveedores;
+    }
+
+    @Override
+    public void insertarProveedor(Proveedor proveedor) throws SQLException {
+
+        String sql = "INSERT INTO proveedor (nombre, pais, telefono) VALUES (?, ?, ?)";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
+
+            consulta.setString(1, proveedor.getNombre());
+            consulta.setString(2, proveedor.getPais());
+            consulta.setString(3, proveedor.getTelefono());
+
+            consulta.executeUpdate();
+        }
+    }
+
+    @Override
+    public void actualizarEstado(String codigo, EstadoProducto estado)
+            throws SQLException {
+
+        String sql = "UPDATE producto SET estado = ? WHERE codigo = ?";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
+
+            consulta.setString(1, estado.name());
+            consulta.setString(2, codigo);
+
+            int filas = consulta.executeUpdate();
+
+            if (filas == 0) {
+                throw new SQLException("No se encontro el producto");
+            }
+        }
+    }
 
 }

@@ -1,13 +1,15 @@
+
 package com.chelitas.chelitasrecord.Repositorio;
 
 import com.chelitas.chelitasrecord.dao.ProductoDAO;
 import com.chelitas.chelitasrecord.dao.ProductoDAOimplementacion;
 import com.chelitas.chelitasrecord.modelo.Producto;
-
+import com.chelitas.chelitasrecord.modelo.Proveedor;
+import com.chelitas.chelitasrecord.modelo.EstadoProducto;
 import java.sql.SQLException;
 import java.util.List;
 
-// Vittoco nota, el repositorio sirve para ver nombres, pero no mira que hay en la implementaciones
+//el repositorio sirve para ver nombres, pero no mira que hay en la implementaciones
 // es decir el repositorio, trabaja con el interface, pero no sabe como funciona
 
 public class ProductoRepositorio {
@@ -39,5 +41,37 @@ public class ProductoRepositorio {
 
     public List<Producto> buscar(String texto) throws SQLException {
         return dao.buscar(texto);
+    }
+
+    public List<Proveedor> obtenerProveedores() throws SQLException {
+        return dao.listarProveedores();
+    }
+
+    public void guardarProveedor(Proveedor proveedor) throws SQLException {
+        dao.insertarProveedor(proveedor);
+    }
+
+    public void cambiarEstado(String codigo, EstadoProducto nuevoEstado)
+            throws SQLException {
+
+        Producto producto = dao.buscarPorCodigo(codigo);
+
+        if (producto == null) {
+            throw new IllegalArgumentException("El producto no existe");
+        }
+
+        EstadoProducto estadoActual = producto.getEstado();
+
+        if (estadoActual == EstadoProducto.VENDIDO) {
+            throw new IllegalArgumentException(
+                    "El producto ya se encuentra vendido");
+        }
+
+        if (nuevoEstado != estadoActual.siguienteEstado()) {
+            throw new IllegalArgumentException(
+                    "No se permite saltar ni retroceder estados");
+        }
+
+        dao.actualizarEstado(codigo, nuevoEstado);
     }
 }

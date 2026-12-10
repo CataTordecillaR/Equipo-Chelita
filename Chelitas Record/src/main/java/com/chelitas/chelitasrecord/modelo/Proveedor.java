@@ -1,6 +1,6 @@
 package com.chelitas.chelitasrecord.modelo;
 
-//vittoco nota, creamos una entidad para el negocio, ya que al registrar un producto e asocia a esta entidad
+//creamos una entidad para el negocio, ya que al registrar un producto e asocia a esta entidad
 public class Proveedor {
 
     private int idProveedor;
@@ -58,5 +58,9 @@ public class Proveedor {
       } this.nombre = nombre;
     }
 
+    @Override
+    public String toString() {
+        return nombre;
+    }
 
 }
