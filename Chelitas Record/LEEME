@@ -1,0 +1,21 @@
+
+Sobre el proyecto:
+
+Chelitas Record nace para una tienda de música dedicada a la venta de vinilos, CD y casetes que presenta dificultades para
+organizar y mantener actualizado su inventario, administrar sus proveedores y controlar la disponibilidad de sus productos,
+a partir de esta problemática decidimos desarrollar una aplicación de escritorio que permita centralizar toda esta
+información en un solo lugar, facilitando la gestión diaria de la tienda y disminuyendo los errores asociados al registro
+manual de los productos.
+
+El objetivo de Chelitas Record es entregar una solución sencilla y funcional que permita mejorar la organización del negocio
+y optimizar la administración de su inventario.
+
+Funcionalidades:
+
+    - Inicio de sesión.
+    - Registro, edición y eliminación de productos.
+    - Registro y selección de proveedores.
+    - Búsqueda por código, título, artista o proveedor.
+    - Cálculo automático del precio según el formato musical.
+    - Control de los estados de cada producto.
+    - Validación y almacenamiento de datos.
