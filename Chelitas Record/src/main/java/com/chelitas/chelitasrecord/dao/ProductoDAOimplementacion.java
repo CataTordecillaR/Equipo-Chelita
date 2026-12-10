@@ -217,6 +217,8 @@ public class ProductoDAOimplementacion implements ProductoDAO{
                 "JOIN proveedor ON producto.id_proveedor = proveedor.id_proveedor " +
                 "WHERE producto.codigo LIKE ? " +
                 "OR proveedor.nombre LIKE ? " +
+                "OR producto.titulo LIKE ? " +
+                "OR producto.artista LIKE ? " +
                 "ORDER BY producto.codigo";
 
         try (Connection con = ConexionBD.conexionChelitas();
@@ -224,6 +226,8 @@ public class ProductoDAOimplementacion implements ProductoDAO{
 
             consulta.setString(1, "%" + texto + "%");
             consulta.setString(2, "%" + texto + "%");
+            consulta.setString(3, "%" + texto + "%");
+            consulta.setString(4, "%" + texto + "%");
 
             try (ResultSet resultado = consulta.executeQuery()) {
                 while (resultado.next()) {
