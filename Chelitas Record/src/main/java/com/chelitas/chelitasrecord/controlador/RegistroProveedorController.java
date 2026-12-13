@@ -109,14 +109,20 @@ public class RegistroProveedorController {
             repositorio.eliminarProveedor(proveedor.getIdProveedor());
 
             cargarProveedores();
+            comboEliminarProveedor.getSelectionModel().clearSelection();
+            comboEliminarProveedor.setValue(null);
 
             etiquetaMensaje.setStyle("-fx-text-fill: green;");
             etiquetaMensaje.setText("Proveedor eliminado correctamente");
 
         } catch (SQLException e) {
-
             etiquetaMensaje.setStyle("-fx-text-fill: red;");
-            etiquetaMensaje.setText("Error al eliminar el proveedor");
+
+            if (e.getErrorCode() == 1451) {
+                etiquetaMensaje.setText("El proveedor tiene productos asociados");
+            } else {
+                etiquetaMensaje.setText("Error al eliminar el proveedor");
+            }
         }
     }
 
