@@ -5,6 +5,9 @@ import com.chelitas.chelitasrecord.modelo.Proveedor;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Label;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.stage.Stage;
 
 import java.sql.SQLException;
@@ -24,6 +27,27 @@ public class RegistroProveedorController {
 
     @FXML
     private Label etiquetaMensaje;
+
+    @FXML
+    private ComboBox<Proveedor> comboEliminarProveedor;
+
+    @FXML
+    private void initialize() {
+        cargarProveedores();
+    }
+
+    private void cargarProveedores() {
+
+        try {
+            comboEliminarProveedor.getItems().setAll(
+                    repositorio.obtenerProveedores()
+            );
+
+        } catch (SQLException e) {
+            etiquetaMensaje.setStyle("-fx-text-fill: red;");
+            etiquetaMensaje.setText("Error al cargar los proveedores");
+        }
+    }
 
     @FXML
     private void onGuardarClick() {
