@@ -91,6 +91,19 @@ public class RegistroProveedorController {
             return;
         }
 
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alerta.setTitle("Eliminar proveedor");
+        alerta.setHeaderText("Confirmar eliminación");
+        alerta.setContentText(
+                "¿Desea eliminar a " + proveedor.getNombre() + "?"
+        );
+
+        if (alerta.showAndWait().orElse(ButtonType.CANCEL)
+                != ButtonType.OK) {
+            return;
+        }
+
         try {
 
             repositorio.eliminarProveedor(proveedor.getIdProveedor());
