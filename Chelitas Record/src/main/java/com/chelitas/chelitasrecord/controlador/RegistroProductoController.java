@@ -238,7 +238,7 @@ public class RegistroProductoController {
 
             Stage ventana = new Stage();
 
-            ventana.setTitle("Registro de proveedor");
+            ventana.setTitle("Registro de proveedores");
             ventana.setScene(new Scene(root));
 
             ventana.initOwner(comboProveedor.getScene().getWindow());
