@@ -23,10 +23,11 @@
       <TableView fx:id="tablaProductos" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="75.0" text="Codigo" />
-          <TableColumn fx:id="colTipo" prefWidth="119.99993896484375" text="Tipo" />
-            <TableColumn fx:id="colProveedor" prefWidth="132.79994201660156" text="Proveedor" />
-            <TableColumn fx:id="colEstado" prefWidth="154.4000244140625" text="Estado" />
-            <TableColumn fx:id="colValor" prefWidth="88.79998779296875" text="Valor" />
+          <TableColumn fx:id="colTitulo" prefWidth="130.0" text="Titulo" />
+          <TableColumn fx:id="colTipo" prefWidth="70.0" text="Tipo" />
+          <TableColumn fx:id="colProveedor" prefWidth="110.0" text="Proveedor" />
+          <TableColumn fx:id="colEstado" prefWidth="90.0" text="Estado" />
+          <TableColumn fx:id="colValor" prefWidth="75.0" text="Valor" />
         </columns>
          <VBox.margin>
             <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />

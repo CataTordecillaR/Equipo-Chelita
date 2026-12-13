@@ -32,6 +32,9 @@ public class PrincipalController {
     private TableColumn<Producto, String> colCodigo;
 
     @FXML
+    private TableColumn<Producto, String> colTitulo;
+
+    @FXML
     private TableColumn<Producto, String> colTipo;
 
     @FXML
@@ -53,6 +56,7 @@ public class PrincipalController {
     @FXML
     public void initialize() {
         colCodigo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getCodigo()));
+        colTitulo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getTitulo()));
         colTipo.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getClass().getSimpleName()));
         colProveedor.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getProveedor().getNombre()));
         colEstado.setCellValueFactory(dato -> new SimpleStringProperty(dato.getValue().getEstado().name()));
