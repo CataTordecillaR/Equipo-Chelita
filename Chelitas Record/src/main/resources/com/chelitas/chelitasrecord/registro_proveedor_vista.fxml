@@ -11,7 +11,7 @@
    </padding>
    <children>
       <Label styleClass="nombre-tienda" text="CHELITA RECORD" />
-      <Label text="Registro de Proveedor">
+       <Label text="Gestión de Proveedores">
          <font>
             <Font name="System Bold" size="22.0" />
          </font>
@@ -37,7 +37,7 @@
          </children>
       </GridPane>
       <Label fx:id="etiquetaMensaje" />
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+      <HBox alignment="CENTER" prefHeight="40.0" prefWidth="200.0" spacing="10.0">
          <children>
             <Button mnemonicParsing="false" onAction="#onGuardarClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-guardar" text="Guardar" />
             <Button mnemonicParsing="false" onAction="#onCancelarClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-cancelar" text="Cancelar" />
