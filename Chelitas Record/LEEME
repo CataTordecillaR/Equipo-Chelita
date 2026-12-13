@@ -1,21 +1,63 @@
-
 Sobre el proyecto:
 
-Chelitas Record nace para una tienda de música dedicada a la venta de vinilos, CD y casetes que presenta dificultades para
-organizar y mantener actualizado su inventario, administrar sus proveedores y controlar la disponibilidad de sus productos,
-a partir de esta problemática decidimos desarrollar una aplicación de escritorio que permita centralizar toda esta
-información en un solo lugar, facilitando la gestión diaria de la tienda y disminuyendo los errores asociados al registro
-manual de los productos.
+Chelitas Record nace a partir de la problemática de una tienda de música dedicada a la venta de vinilos, CD y casetes,
+que presenta dificultades para organizar y mantener actualizado su inventario, administrar sus proveedores y controlar
+la disponibilidad de sus productos.
+
+A partir de esta necesidad, decidimos desarrollar una aplicación de escritorio que permita centralizar toda esta información
+en un solo lugar, facilitando la gestión diaria de la tienda y disminuyendo los errores asociados al registro manual de
+los productos.
 
 El objetivo de Chelitas Record es entregar una solución sencilla y funcional que permita mejorar la organización del negocio
 y optimizar la administración de su inventario.
 
 Funcionalidades:
 
-    - Inicio de sesión.
-    - Registro, edición y eliminación de productos.
-    - Registro y selección de proveedores.
-    - Búsqueda por código, título, artista o proveedor.
-    - Cálculo automático del precio según el formato musical.
-    - Control de los estados de cada producto.
-    - Validación y almacenamiento de datos.
+- Inicio de sesión mediante usuario y contraseña.
+- Registro, edición, consulta y eliminación de productos.
+- Gestión de vinilos, CD y casetes.
+- Registro, selección y eliminación de proveedores.
+- Búsqueda por código, título, artista o proveedor.
+- Cálculo automático del precio final según el formato musical (según las condiciones de venta).
+- Control de los estados de cada producto: ingresado, disponible, reservado y vendido.
+- Validación de los datos ingresados.
+- Almacenamiento y recuperación de información mediante una base de datos.
+
+Base de datos:
+
+La aplicación utiliza una base de datos lamada chelitas_record, que permite almacenar la información de los productos,
+proveedores y usuarios del sistema.
+
+Los archivos correspondientes se encuentran dentro de la carpeta sql del proyecto:
+
+- Script de la base de datos: sql/chelitas_record.sql
+- Modelo Entidad-Relación (MER): sql/MER_Chelitas_Record.pdf
+
+Instrucciones de ejecución:
+
+1. Iniciar Apache y MySQL desde XAMPP.
+2. Ingresar a phpMyAdmin.
+3. Crear una base de datos con el nombre chelitas_record.
+4. Importar el archivo chelitas_record.sql, ubicado en la carpeta sql.
+5. Abrir el proyecto Chelitas Record en IntelliJ IDEA.
+6. Verificar que el proyecto esté configurado con Java 21.
+7. Esperar a que Maven cargue las dependencias correspondientes.
+8. Ejecutar la clase LoginVista.java.
+
+Configuración de la conexión:
+
+La conexión con la base de datos se encuentra configurada en la clase ConexionBD.java, ubicada dentro del paquete dao.
+
+- Servidor: localhost.
+- Puerto: 3306.
+- Base de datos: chelitas_record.
+- Usuario MySQL: root.
+- Contraseña MySQL: sin contraseña.
+
+En caso de utilizar una configuración diferente, se deberán modificar los datos de conexión en dicha clase.
+
+Credenciales de acceso a la aplicación:
+
+- Usuario: vittoco
+- Contraseña: jose12
+
