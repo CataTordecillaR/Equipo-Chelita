@@ -81,6 +81,33 @@ public class RegistroProveedorController {
     }
 
     @FXML
+    private void onEliminarProveedorClick() {
+
+        Proveedor proveedor = comboEliminarProveedor.getValue();
+
+        if (proveedor == null) {
+            etiquetaMensaje.setStyle("-fx-text-fill: red;");
+            etiquetaMensaje.setText("Seleccione un proveedor");
+            return;
+        }
+
+        try {
+
+            repositorio.eliminarProveedor(proveedor.getIdProveedor());
+
+            cargarProveedores();
+
+            etiquetaMensaje.setStyle("-fx-text-fill: green;");
+            etiquetaMensaje.setText("Proveedor eliminado correctamente");
+
+        } catch (SQLException e) {
+
+            etiquetaMensaje.setStyle("-fx-text-fill: red;");
+            etiquetaMensaje.setText("Error al eliminar el proveedor");
+        }
+    }
+
+    @FXML
     private void onCancelarClick() {
 
         Stage ventana = (Stage) campoNombre.getScene().getWindow();
