@@ -51,6 +51,10 @@ public class ProductoRepositorio {
         dao.insertarProveedor(proveedor);
     }
 
+    public void eliminarProveedor(int idProveedor) throws SQLException {
+        dao.eliminarProveedor(idProveedor);
+    }
+
     public void cambiarEstado(String codigo, EstadoProducto nuevoEstado)
             throws SQLException {
 

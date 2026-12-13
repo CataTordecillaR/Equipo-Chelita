@@ -373,4 +373,22 @@ public class ProductoDAOimplementacion implements ProductoDAO{
         }
     }
 
+    @Override
+    public void eliminarProveedor(int idProveedor) throws SQLException {
+
+        String sql = "DELETE FROM proveedor WHERE id_proveedor = ?";
+
+        try (Connection con = ConexionBD.conexionChelitas();
+             PreparedStatement consulta = con.prepareStatement(sql)) {
+
+            consulta.setInt(1, idProveedor);
+
+            int filas = consulta.executeUpdate();
+
+            if (filas == 0) {
+                throw new SQLException("No se encontro el proveedor");
+            }
+        }
+    }
+
 }

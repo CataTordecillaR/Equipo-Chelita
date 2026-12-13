@@ -88,10 +88,25 @@ public class RegistroProductoController {
 
     private void cargarProveedores() {
 
+        Proveedor seleccionado = comboProveedor.getValue();
+
         try {
             comboProveedor.getItems().setAll(
                     repositorio.obtenerProveedores()
             );
+
+            comboProveedor.getSelectionModel().clearSelection();
+            comboProveedor.setValue(null);
+
+            if (seleccionado != null) {
+                for (Proveedor proveedor : comboProveedor.getItems()) {
+                    if (proveedor.getIdProveedor() ==
+                            seleccionado.getIdProveedor()) {
+                        comboProveedor.setValue(proveedor);
+                        break;
+                    }
+                }
+            }
 
         } catch (SQLException e) {
             etiquetaMensaje.setText("Error al cargar proveedores");
@@ -223,7 +238,7 @@ public class RegistroProductoController {
 
             Stage ventana = new Stage();
 
-            ventana.setTitle("Registro de proveedor");
+            ventana.setTitle("Registro de proveedores");
             ventana.setScene(new Scene(root));
 
             ventana.initOwner(comboProveedor.getScene().getWindow());

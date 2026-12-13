@@ -5,13 +5,13 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" prefHeight="320.0" prefWidth="400.0" spacing="15.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProveedorController">
+<VBox alignment="CENTER" prefHeight="480.0" prefWidth="400.0" spacing="15.0" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.chelitas.chelitasrecord.controlador.RegistroProveedorController">
    <padding>
       <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
    </padding>
    <children>
       <Label styleClass="nombre-tienda" text="CHELITA RECORD" />
-      <Label text="Registro de Proveedor">
+       <Label text="Gestión de Proveedores">
          <font>
             <Font name="System Bold" size="22.0" />
          </font>
@@ -37,11 +37,24 @@
          </children>
       </GridPane>
       <Label fx:id="etiquetaMensaje" />
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
+      <HBox alignment="CENTER" prefHeight="40.0" prefWidth="200.0" spacing="10.0">
          <children>
             <Button mnemonicParsing="false" onAction="#onGuardarClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-guardar" text="Guardar" />
             <Button mnemonicParsing="false" onAction="#onCancelarClick" prefHeight="28.0" prefWidth="80.0" styleClass="boton-cancelar" text="Cancelar" />
          </children>
       </HBox>
+       <Separator prefWidth="200.0" />
+
+       <Label text="Proveedores registrados" />
+
+       <ComboBox fx:id="comboEliminarProveedor"
+                 prefWidth="300.0"
+                 prefHeight="32.0"
+                 promptText="Seleccione un proveedor" />
+       <Button mnemonicParsing="false"
+               onAction="#onEliminarProveedorClick"
+               prefHeight="28.0"
+               prefWidth="150.0"
+               text="Eliminar proveedor" />
    </children>
 </VBox>
